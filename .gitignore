@@ -1,0 +1,11 @@
+data/
+outputs/
+eval/results/
+.env
+.streamlit/secrets.toml
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/

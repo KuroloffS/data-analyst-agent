@@ -1,0 +1,29 @@
+name: Agent benchmark
+
+# Runs the 25-task benchmark and the 5 attack prompts against a real LLM.
+# Needs repository secrets LLM_BASE_URL, LLM_API_KEY, LLM_MODEL. Start it from the Actions tab.
+on:
+  workflow_dispatch:
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: src
+      LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+      LLM_MODEL: ${{ secrets.LLM_MODEL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m analyst.sample_db --out data/shop.db
+      - run: python eval/run_eval.py --transport mcp
+      - run: cat eval/results/*.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-results
+          path: eval/results/

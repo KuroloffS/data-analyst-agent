@@ -1,0 +1,10 @@
+langchain-core>=1.0
+langchain-openai>=1.0
+langgraph>=1.0
+langchain-mcp-adapters>=0.2
+mcp>=1.10
+sqlglot>=26
+pandas>=2.2
+matplotlib>=3.8
+streamlit>=1.40
+python-dotenv>=1.0
